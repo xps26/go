@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wizytówka — Twoja Nazwa</title>
+  <meta name="description" content="Prosta, estetyczna wizytówka — HTML + CSS, pływająca górna belka" />
+  <style>
+    /* --- Kolory (edytuj zmienne) --- */
+    :root{
+      --bg: #0F172A;           /* głębokie granatowe tło */
+      --primary: #06B6D4;      /* turkusowy akcent */
+      --accent: #F59E0B;       /* złoto/pomarańcz */
+      --muted: #94A3B8;        /* szary do tekstu */
+      --glass: rgba(255,255,255,0.06);
+      --radius: 12px;
+      --max-w: 1100px;
+      --gap: 24px;
+    }
+
+    /* --- Reset minimalny --- */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,var(--bg), #071029 70%);
+      color:#E6EEF8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* --- Pływająca belka --- */
+    .nav-wrap{
+      position:fixed;
+      top:18px;
+      left:50%;
+      transform:translateX(-50%);
+      width:calc(100% - 48px);
+      max-width:calc(var(--max-w));
+      z-index:60;
+      pointer-events:none; /* allow clicks only on inner */
+    }
+    nav{
+      pointer-events:auto;
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      backdrop-filter: blur(6px) saturate(120%);
+      border-radius:16px;
+      padding:10px 16px;
+      box-shadow:0 6px 18px rgba(2,6,23,0.6);
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--accent));
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#071027
+    }
+    .brand h1{font-size:15px;margin:0}
+
+    .tabs{display:flex;gap:8px}
+    .tab{
+      padding:8px 12px;border-radius:10px;cursor:pointer;font-size:14px;text-decoration:none;color:var(--muted);
+      transition:all .18s ease;display:inline-flex;align-items:center;gap:8px
+    }
+    .tab:hover{transform:translateY(-3px);color:var(--primary)}
+    .tab.active{background:linear-gradient(90deg, rgba(6,182,212,0.12), rgba(245,158,11,0.06));color:var(--primary);box-shadow:0 4px 12px rgba(6,182,212,0.06)}
+
+    /* --- Główny kontener --- */
+    .container{max-width:var(--max-w);margin:120px auto 60px;padding:0 var(--gap)}
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:center}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(2,6,23,0.5)}
+
+    .title{font-size:32px;margin:0 0 8px}
+    .subtitle{color:var(--muted);margin:0 0 18px}
+    .cta{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--primary);color:#031025;text-decoration:none;font-weight:600}
+
+    /* --- Profil po prawej --- */
+    .profile{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+    .avatar{width:120px;height:120px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--primary));display:flex;align-items:center;justify-content:center;font-weight:700;color:#071027;font-size:28px}
+    .meta{color:var(--muted);font-size:14px}
+
+    /* --- Sekcje --- */
+    section{margin-top:28px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .feature{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));}
+    .feature h3{margin:0 0 8px}
+
+    /* --- Stopka --- */
+    footer{margin-top:40px;padding:20px 0;color:var(--muted);text-align:center}
+
+    /* --- Responsywność --- */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .nav-wrap{top:12px}
+      .container{margin-top:100px}
+      .grid-3{grid-template-columns:repeat(1,1fr)}
+    }
+
+    @media (max-width:480px){
+      .logo{width:38px;height:38px}
+      .tab{padding:8px 10px;font-size:13px}
+      .title{font-size:24px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nav-wrap">
+    <nav aria-label="Główne menu">
+      <div class="brand">
+        <div class="logo">TN</div>
+        <div>
+          <div style="font-size:12px;color:var(--muted);">Twoja Firma</div>
+          <h1 style="font-size:14px;margin:0">Krótki opis / slogan</h1>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <a class="tab active" href="#home">Home</a>
+        <a class="tab" href="#oferta">Oferta</a>
+        <a class="tab" href="#kontakt">Kontakt</a>
+      </div>
+    </nav>
+  </div>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <div class="card">
+        <h2 class="title">Witamy — Twoja Nazwa</h2>
+        <p class="subtitle">Krótka, zwięzła wizytówka. Podaj 1–2 zdania o sobie lub firmie.</p>
+        <p>Usługi • Kompetencje • Kontakt</p>
+        <p style="margin-top:18px"><a class="cta" href="#kontakt">Skontaktuj się</a></p>
+      </div>
+
+      <aside class="card profile">
+        <div class="avatar">TN</div>
+        <div style="font-weight:600">Imię Nazwisko</div>
+        <div class="meta">Stanowisko — Branża</div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <a class="tab" href="#" style="padding:8px 10px">LinkedIn</a>
+          <a class="tab" href="#" style="padding:8px 10px">Email</a>
+        </div>
+      </aside>
+    </section>
+
+    <section id="oferta">
+      <div class="grid-3">
+        <div class="feature card">
+          <h3>Usługa 1</h3>
+          <p class="meta">Krótki opis korzyści. 2–3 punkty.</p>
+        </div>
+        <div class="feature card">
+          <h3>Usługa 2</h3>
+          <p class="meta">Krótki opis korzyści. 2–3 punkty.</p>
+        </div>
+        <div class="feature card">
+          <h3>Usługa 3</h3>
+          <p class="meta">Krótki opis korzyści. 2–3 punkty.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="card">
+        <h3>Kontakt</h3>
+        <p class="meta">Email: <a href="mailto:kontakt@twojadomena.pl">kontakt@twojadomena.pl</a></p>
+        <p class="meta">Tel: +48 123 456 789</p>
+      </div>
+    </section>
+
+    <footer>
+      <small>© <span id="year"></span> Twoja Firma. Wszystkie prawa zastrzeżone.</small>
+    </footer>
+  </main>
+
+  <script>
+    // prosty skrypt: aktywna zakładka i ustawienie roku
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const tabs = document.querySelectorAll('.tabs .tab');
+    tabs.forEach(t => {
+      t.addEventListener('click', (e)=>{
+        tabs.forEach(x=>x.classList.remove('active'));
+        e.currentTarget.classList.add('active');
+        // smooth scroll
+        const href=e.currentTarget.getAttribute('href');
+        if(href && href.startsWith('#')){
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      })
+    })
+  </script>
+</body>
+</html>
